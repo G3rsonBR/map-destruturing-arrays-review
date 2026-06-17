@@ -46,10 +46,10 @@ function JsonInput({ param, value, onChange }: ParamInputProps) {
 
   const borderColor =
     displayValue.trim() === ""
-      ? "border-gray-300"
+      ? "border-gray-300 dark:border-zinc-600"
       : isValid
-        ? "border-green-500"
-        : "border-red-500"
+        ? "border-green-500 dark:border-green-600"
+        : "border-red-500 dark:border-red-600"
 
   function handleChange(raw: string) {
     setDraft(raw)
@@ -71,9 +71,9 @@ function JsonInput({ param, value, onChange }: ParamInputProps) {
 
   return (
     <div>
-      <label className="block text-sm font-medium mb-1">{param.label}</label>
+      <label className="block text-sm font-medium mb-1 dark:text-zinc-300">{param.label}</label>
       <textarea
-        className={`w-full border rounded p-2 font-mono text-sm ${borderColor}`}
+        className={`w-full border rounded-lg p-2 font-mono text-sm dark:bg-zinc-800 dark:text-zinc-200 ${borderColor}`}
         placeholder={`Insira um JSON válido (ex: ${JSON_EXAMPLES[param.type]})`}
         rows={3}
         value={displayValue}
@@ -81,7 +81,7 @@ function JsonInput({ param, value, onChange }: ParamInputProps) {
         onBlur={handleBlur}
       />
       {!isValid && displayValue.trim() !== "" && (
-        <p className="text-red-500 text-xs mt-1">JSON inválido</p>
+        <p className="text-red-500 dark:text-red-400 text-xs mt-1">JSON inválido</p>
       )}
     </div>
   )
@@ -96,10 +96,10 @@ export default function ParamInput({ param, value, onChange }: ParamInputProps) 
     case "number":
       return (
         <div>
-          <label className="block text-sm font-medium mb-1">{param.label}</label>
+          <label className="block text-sm font-medium mb-1 dark:text-zinc-300">{param.label}</label>
           <input
             type="number"
-            className="w-full border border-gray-300 rounded p-2"
+            className="w-full border border-gray-300 dark:border-zinc-600 rounded-lg p-2 dark:bg-zinc-800 dark:text-zinc-200"
             value={value != null ? String(value) : ""}
             onChange={(e) =>
               onChange(e.target.value === "" ? undefined : Number(e.target.value))
@@ -110,10 +110,10 @@ export default function ParamInput({ param, value, onChange }: ParamInputProps) 
     case "string":
       return (
         <div>
-          <label className="block text-sm font-medium mb-1">{param.label}</label>
+          <label className="block text-sm font-medium mb-1 dark:text-zinc-300">{param.label}</label>
           <input
             type="text"
-            className="w-full border border-gray-300 rounded p-2"
+            className="w-full border border-gray-300 dark:border-zinc-600 rounded-lg p-2 dark:bg-zinc-800 dark:text-zinc-200"
             value={value != null ? String(value) : ""}
             onChange={(e) => onChange(e.target.value)}
           />
@@ -122,9 +122,9 @@ export default function ParamInput({ param, value, onChange }: ParamInputProps) 
     case "boolean":
       return (
         <div>
-          <label className="block text-sm font-medium mb-1">{param.label}</label>
+          <label className="block text-sm font-medium mb-1 dark:text-zinc-300">{param.label}</label>
           <select
-            className="w-full border border-gray-300 rounded p-2"
+            className="w-full border border-gray-300 dark:border-zinc-600 rounded-lg p-2 dark:bg-zinc-800 dark:text-zinc-200"
             value={String(value ?? false)}
             onChange={(e) => onChange(e.target.value === "true")}
           >

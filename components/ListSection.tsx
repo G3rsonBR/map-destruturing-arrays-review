@@ -9,13 +9,13 @@ interface ListSectionProps {
 
 export default function ListSection({ title, exercises }: ListSectionProps) {
   return (
-    <details className="border border-gray-200 rounded-lg overflow-hidden group">
-      <summary className="w-full flex items-center justify-between px-4 py-3 bg-gray-50 hover:bg-gray-100 transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden [&::marker]:hidden">
-        <span className="font-semibold">
+    <details className="border border-gray-200 dark:border-zinc-700 rounded-lg overflow-hidden group shadow-sm">
+      <summary className="w-full flex items-center justify-between px-4 py-3 bg-gray-50 dark:bg-zinc-800 hover:bg-gray-100 dark:hover:bg-zinc-700 transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden [&::marker]:hidden">
+        <span className="font-semibold dark:text-zinc-100">
           Nível {title} ({exercises.length} exercício
           {exercises.length !== 1 ? "s" : ""})
         </span>
-        <span className="text-gray-400 group-open:rotate-180 transition-transform text-xs">
+        <span className="text-gray-400 dark:text-zinc-500 group-open:rotate-180 transition-transform text-xs">
           ▼
         </span>
       </summary>

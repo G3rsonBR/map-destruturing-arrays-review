@@ -49,18 +49,18 @@ export default function ExerciseCard({ exercise }: ExerciseCardProps) {
     if (value === null || value === undefined) return null
     if (typeof value === "object") {
       return (
-        <pre className="bg-gray-100 p-3 rounded overflow-x-auto text-sm">
+        <pre className="bg-gray-100 dark:bg-zinc-800 p-3 rounded overflow-x-auto text-sm dark:text-zinc-200">
           {JSON.stringify(value, null, 2)}
         </pre>
       )
     }
-    return <p className="text-sm">{String(value)}</p>
+    return <p className="text-sm dark:text-zinc-200">{String(value)}</p>
   }
 
   return (
-    <div className="border border-gray-200 rounded-lg p-4 space-y-4">
-      <h3 className="font-semibold text-lg">{exercise.title}</h3>
-      <p className="text-gray-600 text-sm">{exercise.question}</p>
+    <div className="border border-gray-200 dark:border-zinc-700 rounded-xl p-4 space-y-4 shadow-sm">
+      <h3 className="font-semibold text-lg dark:text-zinc-100">{exercise.title}</h3>
+      <p className="text-gray-600 dark:text-zinc-400 text-sm">{exercise.question}</p>
 
       <div className="space-y-3">
         {exercise.params.map((p) => (
@@ -78,7 +78,7 @@ export default function ExerciseCard({ exercise }: ExerciseCardProps) {
           <button
             key={i}
             onClick={() => handleExample(ex.params)}
-            className="px-3 py-1 text-xs border border-blue-300 text-blue-700 rounded hover:bg-blue-50 transition-colors"
+            className="px-3 py-1 text-xs border border-blue-300 dark:border-blue-600 text-blue-700 dark:text-blue-300 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"
           >
             {ex.label}
           </button>
@@ -87,19 +87,19 @@ export default function ExerciseCard({ exercise }: ExerciseCardProps) {
 
       <button
         onClick={handleExecute}
-        className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm font-medium transition-colors"
+        className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium transition-colors"
       >
         Executar
       </button>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 p-3 rounded text-sm">
+        <div className="bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 p-3 rounded-lg text-sm">
           {error}
         </div>
       )}
 
       {result !== null && result !== undefined && !error && (
-        <div className="bg-green-50 border border-green-200 p-3 rounded">
+        <div className="bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-800 p-3 rounded-lg">
           {renderResult(result)}
         </div>
       )}

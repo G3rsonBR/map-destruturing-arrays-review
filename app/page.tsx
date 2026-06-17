@@ -5,8 +5,8 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col">
       <header className="py-8 px-4 text-center">
-        <h1 className="text-3xl font-bold">Review: Map e Desestruturação de Arrays</h1>
-        <p className="text-zinc-500 mt-2">
+        <h1 className="text-3xl font-bold dark:text-zinc-100">Review: Map e Desestruturação de Arrays</h1>
+        <p className="text-zinc-500 dark:text-zinc-400 mt-2">
           24 exercícios interativos sobre Map, Desestruturação de Arrays e operador Rest/Spread em JavaScript
         </p>
       </header>
