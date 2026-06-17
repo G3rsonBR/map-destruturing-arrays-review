@@ -58,7 +58,7 @@ export default function ExerciseCard({ exercise }: ExerciseCardProps) {
   }
 
   return (
-    <div className="border border-gray-200 dark:border-zinc-700 rounded-xl p-4 space-y-4 shadow-sm">
+    <article className="border border-gray-200 dark:border-zinc-700 rounded-xl p-4 space-y-4 shadow-sm">
       <h3 className="font-semibold text-lg dark:text-zinc-100">{exercise.title}</h3>
       <p className="text-gray-600 dark:text-zinc-400 text-sm">{exercise.question}</p>
 
@@ -93,7 +93,7 @@ export default function ExerciseCard({ exercise }: ExerciseCardProps) {
       </button>
 
       {error && (
-        <div className="bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 p-3 rounded-lg text-sm">
+        <div role="alert" className="bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 p-3 rounded-lg text-sm">
           {error}
         </div>
       )}
@@ -103,6 +103,6 @@ export default function ExerciseCard({ exercise }: ExerciseCardProps) {
           {renderResult(result)}
         </div>
       )}
-    </div>
+    </article>
   )
 }

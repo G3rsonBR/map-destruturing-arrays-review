@@ -18,6 +18,7 @@ const JSON_EXAMPLES: Record<string, string> = {
 }
 
 function JsonInput({ param, value, onChange }: ParamInputProps) {
+  const inputId = `param-${param.name}`
   const [draft, setDraft] = useState<string | null>(null)
   const [serialized, setSerialized] = useState(() =>
     value !== undefined && value !== null ? JSON.stringify(value) : "",
@@ -71,8 +72,9 @@ function JsonInput({ param, value, onChange }: ParamInputProps) {
 
   return (
     <div>
-      <label className="block text-sm font-medium mb-1 dark:text-zinc-300">{param.label}</label>
+      <label htmlFor={inputId} className="block text-sm font-medium mb-1 dark:text-zinc-300">{param.label}</label>
       <textarea
+        id={inputId}
         className={`w-full border rounded-lg p-2 font-mono text-sm dark:bg-zinc-800 dark:text-zinc-200 ${borderColor}`}
         placeholder={`Insira um JSON válido (ex: ${JSON_EXAMPLES[param.type]})`}
         rows={3}
@@ -93,11 +95,13 @@ export default function ParamInput({ param, value, onChange }: ParamInputProps) 
   }
 
   switch (param.type) {
-    case "number":
+    case "number": {
+      const inputId = `param-${param.name}`
       return (
         <div>
-          <label className="block text-sm font-medium mb-1 dark:text-zinc-300">{param.label}</label>
+          <label htmlFor={inputId} className="block text-sm font-medium mb-1 dark:text-zinc-300">{param.label}</label>
           <input
+            id={inputId}
             type="number"
             className="w-full border border-gray-300 dark:border-zinc-600 rounded-lg p-2 dark:bg-zinc-800 dark:text-zinc-200"
             value={value != null ? String(value) : ""}
@@ -107,11 +111,14 @@ export default function ParamInput({ param, value, onChange }: ParamInputProps) 
           />
         </div>
       )
-    case "string":
+    }
+    case "string": {
+      const inputId = `param-${param.name}`
       return (
         <div>
-          <label className="block text-sm font-medium mb-1 dark:text-zinc-300">{param.label}</label>
+          <label htmlFor={inputId} className="block text-sm font-medium mb-1 dark:text-zinc-300">{param.label}</label>
           <input
+            id={inputId}
             type="text"
             className="w-full border border-gray-300 dark:border-zinc-600 rounded-lg p-2 dark:bg-zinc-800 dark:text-zinc-200"
             value={value != null ? String(value) : ""}
@@ -119,11 +126,14 @@ export default function ParamInput({ param, value, onChange }: ParamInputProps) 
           />
         </div>
       )
-    case "boolean":
+    }
+    case "boolean": {
+      const inputId = `param-${param.name}`
       return (
         <div>
-          <label className="block text-sm font-medium mb-1 dark:text-zinc-300">{param.label}</label>
+          <label htmlFor={inputId} className="block text-sm font-medium mb-1 dark:text-zinc-300">{param.label}</label>
           <select
+            id={inputId}
             className="w-full border border-gray-300 dark:border-zinc-600 rounded-lg p-2 dark:bg-zinc-800 dark:text-zinc-200"
             value={String(value ?? false)}
             onChange={(e) => onChange(e.target.value === "true")}
@@ -133,6 +143,7 @@ export default function ParamInput({ param, value, onChange }: ParamInputProps) 
           </select>
         </div>
       )
+    }
     default:
       return null
   }
