@@ -20,7 +20,7 @@ map-destruturing-arrays-review/
 │   ├── globals.css
 │   ├── layout.tsx
 │   └── page.tsx
-├── components/          # Componentes React
+├── components/          # Componentes React (ExerciseCard, ListSection, ParamInput, ThemeProvider, ThemeToggle)
 ├── data/                # Tipos e dados
 ├── lib/                 # Utilitários
 ├── listas/              # Enunciados em MD
